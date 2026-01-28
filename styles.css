@@ -1,0 +1,196 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f8f9fa;
+  min-height: 100vh;
+  padding: 20px;
+  color: #333;
+}
+
+.demo-container {
+  width: 568px;    
+  height: 320px;       
+  margin: 0 auto;
+  border-radius: 16px;
+  background: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.content {
+  padding: 70px;
+  width: 100%;
+  height: 100%;
+}
+
+.progress-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.progress-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.progress-container {
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  min-width: 160px;
+}
+
+.control-item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  align-items: center;
+  font-size: 1.1rem;
+}
+
+.value-control input {
+  width: 56px;
+  height: 35px;
+  border: 2px solid #000;
+  border-radius: 30px;
+  text-align: center;
+  font-size: 1.2rem;
+  background: transparent;
+}
+
+.control-label {
+  text-align: left;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.toggle {
+  width: 56px;
+  height: 35px;
+  position: relative;
+}
+
+.toggle input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #ccc;
+  border-radius: 30px;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: #fff;
+  border-radius: 50%;
+  left: 2px;
+  bottom: 2px;
+}
+
+.toggle input:checked + .slider {
+  background: #0066ff;
+}
+
+.toggle input:checked + .slider::before {
+  transform: translateX(22px);
+}
+
+.progress-ring {
+  width: 160px;
+  height: 160px;
+}
+
+.progress-ring__svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-ring__circle {
+  fill: none;
+  stroke-width: 12;
+}
+
+.progress-ring__circle--bg {
+  stroke: #e8e8e8;
+}
+
+.progress-ring__circle--progress {
+  stroke: #0066ff;
+  stroke-dasharray: 339;
+  stroke-dashoffset: 339;
+  stroke-linecap: butt;
+}
+
+
+.progress-ring--animating .progress-ring__circle--progress {
+  animation: fillAndReset 5s ease-in-out infinite;
+}
+
+@keyframes fillAndReset {
+  0% {
+    stroke-dashoffset: 339;
+  }
+  40% {
+    stroke-dashoffset: var(--target-offset, 339);
+  }
+  50% {
+    stroke-dashoffset: var(--target-offset, 339);
+  }
+  100% {
+    stroke-dashoffset: 339;
+  }
+}
+
+
+@media (max-width: 420px), (orientation: portrait) {
+
+  .demo-container {
+    width: 320px;    
+    height: 568px;  
+    margin: 0 auto;
+  }
+
+  .content {
+    padding: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .progress-section {
+    flex-direction: column;
+    gap: 65px;
+    align-items: center;
+  }
+
+  .controls {
+    padding: 0;
+    width: 100%;
+    max-width: 280px;
+  }
+}

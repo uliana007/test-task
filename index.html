@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Progress Block</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="demo-container">
+    <div class="progress-header">Progress</div>
+
+    <div class="content">
+      <div class="progress-section">
+        <div class="progress-container" id="progressContainer"></div>
+
+        <div class="controls">
+          <div class="control-item value-control">
+            <input type="text" id="inputValue" value="60">
+            <label class="control-label">Value</label>
+          </div>
+
+          <div class="control-item toggle-label">
+            <label class="toggle">
+              <input type="checkbox" id="toggleAnimate">
+              <span class="slider"></span>
+            </label>
+            <label class="control-label">Animate</label>
+          </div>
+
+          <div class="control-item toggle-label">
+            <label class="toggle">
+              <input type="checkbox" id="toggleHide">
+              <span class="slider"></span>
+            </label>
+            <label class="control-label">Hide</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <template id="progressRingTemplate">
+    <div class="progress-ring">
+      <svg class="progress-ring__svg" viewBox="0 0 120 120">
+        <circle class="progress-ring__circle progress-ring__circle--bg" cx="60" cy="60" r="54"/>
+        <circle class="progress-ring__circle progress-ring__circle--progress" cx="60" cy="60" r="54"/>
+      </svg>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
